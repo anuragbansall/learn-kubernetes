@@ -22,3 +22,5 @@ kubectl get services
 
 echo "Fetching the main service"
 kubectl get services ${NAME}-service
+
+# After running the script, run minikube service ${NAME}-service to access the service
