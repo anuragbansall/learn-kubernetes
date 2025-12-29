@@ -1,0 +1,58 @@
+# Kubernetes is declarative, so this file describes the desired state of the deployment.
+apiVersion: apps/v1 # Specifies the API version
+kind: Deployment # Specifies the type of Kubernetes object - Deployment / Service / Pod etc.
+
+metadata: # Metadata about the deployment
+  name: learn-kubernetes-api-deployment # Name of the deployment
+  labels: # Labels to organize and select the deployment
+    app: learn-kubernetes-api
+
+spec: # Specification of the desired behavior of the deployment
+  replicas: 2 # Number of pod replicas - if one fails, another is created
+
+  selector: # Selector to identify the pods managed by this deployment
+    matchLabels: # Match labels to select the pods
+      app: learn-kubernetes-api
+
+  template: # Template for the pods
+    metadata: # Metadata for the pods
+      labels:
+        app: learn-kubernetes-api
+
+    spec: # Specification of the pod's desired behavior
+      containers: # List of containers in the pod
+        - name: learn-kubernetes-api-container # Name of the container
+          image: anuragbansall/learn-kubernetes-api:latest # Docker image to use for the container
+
+          ports: # Ports to expose from the container
+            - containerPort: 3000 # Port inside the container
+
+          env: # Environment variables for the container
+            - name: NODE_ENV
+              value: "production"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name # Get the pod name from metadata
+
+          resources: # Resource requests and limits for the container
+            requests:
+              cpu: "100m" # Minimum CPU required
+              memory: "128Mi" # Minimum memory required
+            limits:
+              cpu: "500m" # Maximum CPU allowed
+              memory: "512Mi" # Maximum memory allowed
+
+          readinessProbe: # Readiness probe to check if the container is ready to serve traffic
+            httpGet: # HTTP GET request for the probe
+              path: /readyz # Path to check readiness
+              port: 3000 # Port to access the application
+            initialDelaySeconds: 5 # Delay before the probe is initiated
+            periodSeconds: 10 # Frequency of the probe
+
+          livenessProbe: # Liveness probe to check if the container is alive
+            httpGet: # HTTP GET request for the probe
+              path: /livez # Path to check liveness
+              port: 3000 # Port to access the application
+            initialDelaySeconds: 10 # Delay before the probe is initiated
+            periodSeconds: 20 # Frequency of the probe

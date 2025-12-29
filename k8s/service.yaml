@@ -1,0 +1,18 @@
+apiVersion: v1
+
+kind: Service # Specifies the type of Kubernetes object - Deployment / Service / Pod etc.
+
+metadata: # Metadata about the service
+  name: learn-kubernetes-api-service # Name of the service
+  labels: # Labels to organize and select the service
+    app: learn-kubernetes-api
+
+spec: # Specification of the desired behavior of the service
+  selector: # Selector to identify the pods targeted by this service
+    app: learn-kubernetes-api
+
+  ports: # List of ports that the service will expose
+    - protocol: TCP # Protocol used by the service
+      port: 3000 # Port on which the service is exposed
+      targetPort: 3000 # Port on the pod that the service forwards traffic to
+  type: NodePort # Type of service to expose - ClusterIP / NodePort / LoadBalancer etc. Change to LoadBalancer when deploying on cloud providers

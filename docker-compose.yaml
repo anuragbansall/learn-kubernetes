@@ -1,0 +1,14 @@
+services:
+  api: # Service name
+    build: # Build configuration
+      context: . # Path to the Dockerfile
+      dockerfile: Dockerfile # Dockerfile name
+    container_name: learn-kubernetes-api # Container name
+    ports: # Port mapping
+      - "3000:3000" # Host:Container
+    environment: # Environment variables
+      - NODE_ENV=development
+    volumes: # Volume mapping
+      - .:/app # Host:Container
+      - /app/node_modules # Anonymous volume for node_modules
+    command: npm run dev # Command to run the application in development mode
